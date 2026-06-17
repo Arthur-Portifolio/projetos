@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Santana — Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #f9f6f2;
+      --blush: #e8d5cc;
+      --mauve: #c4a9b8;
+      --dusty-purple: #9b7fa0;
+      --deep: #3d2c3e;
+      --text: #4a3a4a;
+      --light-text: #9b8a9b;
+      --white: #ffffff;
+      --card: rgba(255,255,255,0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* Soft blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: var(--blush);
+      top: -100px; right: -100px;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: var(--mauve);
+      bottom: 10%; left: -80px;
+    }
+    .blob-3 {
+      width: 300px; height: 300px;
+      background: #d4c5e2;
+      top: 50%; right: 10%;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(249,246,242,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(196,169,184,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--deep);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--light-text);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--deep); }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 3rem 4rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      background: rgba(155,127,160,0.1);
+      border: 1px solid rgba(155,127,160,0.25);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--deep);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--dusty-purple);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--light-text);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-roles {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .role-pill {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--blush);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--dusty-purple);
+      opacity: 0.5;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--light-text);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(196,169,184,0.3);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(61,44,62,0.08);
+    }
+
+    .edu-item {
+      padding: 1.5rem;
+      background: rgba(249,246,242,0.6);
+      border: 1px solid var(--blush);
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+
+    .edu-item:last-child { margin-bottom: 0; }
+
+    .edu-item .school {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--deep);
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-item .course {
+      font-size: 0.82rem;
+      color: var(--light-text);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .edu-item .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(155,127,160,0.12);
+      color: var(--dusty-purple);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      margin-top: 0.6rem;
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .portfolio-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.1;
+    }
+
+    .portfolio-header p {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      font-weight: 300;
+      margin-top: 1rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .port-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(196,169,184,0.25);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .port-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(196,169,184,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .port-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(61,44,62,0.1);
+      border-color: rgba(155,127,160,0.4);
+    }
+
+    .port-card.featured {
+      grid-column: span 2;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(155,127,160,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    .card-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--light-text);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--dusty-purple);
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+    .card-link:hover { gap: 0.9rem; }
+    .card-link::after { content: '→'; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 400;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--blush);
+      border-radius: 100px;
+      color: var(--light-text);
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 6rem 3rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .contact p {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(196,169,184,0.25);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-decoration: none;
+      transition: transform 0.3s, border-color 0.3s;
+      display: block;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(155,127,160,0.4);
+    }
+
+    .contact-item-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .contact-item-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 300;
+      word-break: break-all;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--blush);
+      margin: 0 auto 4rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 3rem;
+      border-top: 1px solid rgba(196,169,184,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: var(--light-text);
+      font-weight: 300;
+    }
+
+    footer .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--deep);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .portfolio { padding: 4rem 1.5rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .port-card.featured { grid-column: span 1; }
+      .contact { padding: 4rem 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Ana Santana</span>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Publicidade & Propaganda · UCB · 3º Semestre</span>
+      <h1>Ana<br /><em>Santana</em></h1>
+      <p class="hero-desc">
+        Design, fotografia e vídeo para construir identidades visuais que fortalecem marcas e criam presença no digital.
+      </p>
+      <div class="hero-roles">
+        <span class="role-pill">Design Gráfico</span>
+        <span class="role-pill">Fotografia</span>
+        <span class="role-pill">Produção de Vídeo</span>
+        <span class="role-pill">Identidade Visual</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="about-text reveal">
+      <div class="section-label">Sobre mim</div>
+      <h2>Criatividade com propósito</h2>
+      <p>
+        Sou estudante de Publicidade e Propaganda no 3º semestre, apaixonada por comunicação visual e criação de identidades que conectam marcas ao seu público.
+      </p>
+      <p>
+        Tenho foco em design e criação visual, desenvolvendo identidades e peças que fortalecem a comunicação das marcas. Também atuo com fotografia e produção de vídeo, explorando diferentes formas de construir presença no digital. Possuo experiência com redes sociais, o que contribui para uma visão mais estratégica na criação de conteúdo.
+      </p>
+    </div>
+    <div class="about-image-wrap reveal">
+      <div class="about-card">
+        <div class="section-label" style="margin-bottom:1.5rem;">Educação</div>
+        <div class="edu-item">
+          <div class="school">Universidade Católica de Brasília</div>
+          <div class="course">Publicidade e Propaganda</div>
+          <span class="badge">Cursando · 3º Semestre</span>
+        </div>
+        <div style="margin-top:2rem;">
+          <div class="section-label" style="margin-bottom:1rem;">Habilidades</div>
+          <div class="tags">
+            <span class="tag">Design Gráfico</span>
+            <span class="tag">Identidade Visual</span>
+            <span class="tag">Fotografia</span>
+            <span class="tag">Produção de Vídeo</span>
+            <span class="tag">Canva</span>
+            <span class="tag">CapCut</span>
+            <span class="tag">Conteúdo Digital</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-header reveal">
+      <div class="section-label" style="justify-content:center;">Trabalhos</div>
+      <h2>Portfólio</h2>
+      <p>Uma seleção de projetos que refletem minha trajetória criativa e profissional.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Setor 68 - Featured -->
+      <div class="port-card featured reveal">
+        <div class="card-icon">🥗</div>
+        <div class="card-label">Design Visual · Conteúdo</div>
+        <div class="card-title">Setor 68 Marmitinhas Fitness</div>
+        <div class="card-desc">
+          Criação de identidade visual e peças gráficas para uma revendedora de marmitas fitness — posts, Reels e edição de vídeos com estética alinhada à marca. O perfil alcançou 1.504 seguidores com comunicação leve e autêntica.
+        </div>
+        <div class="tags">
+          <span class="tag">Posts</span>
+          <span class="tag">Reels</span>
+          <span class="tag">Calendário editorial</span>
+          <span class="tag">Identidade visual</span>
+        </div>
+        <br/>
+        <a class="card-link" href="https://www.instagram.com/setor68marmitinhasfit" target="_blank">Ver perfil no Instagram</a>
+      </div>
+
+      <!-- Vídeos Drive -->
+      <div class="port-card reveal">
+        <div class="card-icon">🎬</div>
+        <div class="card-label">Edição de Vídeo</div>
+        <div class="card-title">Reels & Vídeos</div>
+        <div class="card-desc">
+          Vídeos filmados e editados para redes sociais, com estética alinhada a cada marca.
+        </div>
+        <a class="card-link" href="https://drive.google.com/drive/folders/1f2v9CdKtZGAXyWqiinX1P98JsClczVCJ" target="_blank">Ver no Drive</a>
+      </div>
+
+      <!-- Fotografia -->
+      <div class="port-card reveal">
+        <div class="card-icon">📷</div>
+        <div class="card-label">Fotografia</div>
+        <div class="card-title">Ensaios & Capturas</div>
+        <div class="card-desc">
+          Fotografia de retratos, produtos, arquitetura e eventos — sempre com olhar narrativo e técnica de câmera Canon.
+        </div>
+        <a class="card-link" href="https://www.instagram.com/anasantana.pp" target="_blank">Ver no Instagram</a>
+      </div>
+
+      <!-- Design Gráfico -->
+      <div class="port-card reveal">
+        <div class="card-icon">✦</div>
+        <div class="card-label">Design Gráfico</div>
+        <div class="card-title">Peças & Layouts</div>
+        <div class="card-desc">
+          Criação de peças gráficas para redes sociais, campanhas e projetos acadêmicos com identidade visual própria.
+        </div>
+        <a class="card-link" href="https://www.instagram.com/anasantana.pp" target="_blank">Ver no Instagram</a>
+      </div>
+
+      <!-- Instagram pessoal -->
+      <div class="port-card reveal">
+        <div class="card-icon">🌸</div>
+        <div class="card-label">Pessoal</div>
+        <div class="card-title">@anasantana.pp</div>
+        <div class="card-desc">
+          Perfil pessoal onde compartilho bastidores, projetos e a minha visão criativa de Publicidade e Propaganda.
+        </div>
+        <a class="card-link" href="https://www.instagram.com/anasantana.pp" target="_blank">Seguir no Instagram</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contato">
+    <div class="divider"></div>
+    <div class="section-label" style="justify-content:center;" >Contato</div>
+    <h2>Vamos <em style="font-style:italic;color:var(--dusty-purple);">conversar?</em></h2>
+    <p>Estou disponível para projetos freelance, parcerias e oportunidades criativas.</p>
+
+    <div class="contact-grid">
+      <a class="contact-item" href="https://www.instagram.com/anasantana.pp" target="_blank">
+        <span class="contact-item-icon">📸</span>
+        <span class="contact-item-label">Instagram</span>
+        <span class="contact-item-value">@anasantana.pp</span>
+      </a>
+      <a class="contact-item" href="https://wa.me/5561998848866" target="_blank">
+        <span class="contact-item-icon">💬</span>
+        <span class="contact-item-label">WhatsApp</span>
+        <span class="contact-item-value">(61) 9 9884-8866</span>
+      </a>
+      <a class="contact-item" href="mailto:anaclarasntn2007@gmail.com">
+        <span class="contact-item-icon">✉️</span>
+        <span class="contact-item-label">E-mail</span>
+        <span class="contact-item-value">anaclarasntn2007@gmail.com</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 · Todos os direitos reservados</p>
+    <span class="footer-name">Ana Santana</span>
+    <p>Publicidade & Propaganda</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
